@@ -35,16 +35,31 @@ class LaporanController extends Controller
 
     public function edit($id)
     {
-        //
+        $nmsiswa = Siswa::all();
+        $btkpelanggaran = Pelanggaran::all();
+        $laporan = Laporan::with(['siswa','pelanggaran'])->find($id);
+        return view('dashboard.laporan.edit_laporan', compact(['laporan','nmsiswa','btkpelanggaran']));
     }
 
     public function update(Request $request, $id)
     {
-        //
+        $laporan = Laporan::find($id);
+
+        $data = [
+            'siswa_id' => $request['siswa_id'],
+            'jenis_pelanggaran' => $request['jenis_pelanggaran'],
+        ];
+
+        $laporan->update($data);
+        return redirect('/laporan');
     }
 
     public function destroy($id)
     {
-        //
+        $hapus = Laporan::findorfail($id);
+
+        $hapus->delete();
+
+        return redirect('/laporan');
     }
 }

@@ -28,8 +28,9 @@
                     <span class="link-name">Kelas & Jurusan</span>
                 </a></li>
                 <li><a href="/data_pelanggaran">
-                    <i class="uil uil-user-exclamation"></i>
-                    <span class="link-name">Pelanggaran</span>
+                    <div class="bulet"></div>
+                    <i class="uil uil-user-exclamation" id="nyala"></i>
+                    <span class="link-name" id="nyala">Pelanggaran</span>
                 </a></li>
                 <li><a href="/laporan">
                     <i class="uil uil-notes"></i>
@@ -39,8 +40,12 @@
             
             <ul class="logout-mode">
                 <li><a href="#">
-                    <i class="uil uil-signout"></i>
-                    <span class="link-name">Logout</span>
+                    <i class="uil uil-user-circle"></i>
+                    <span class="link-name" id="nama_user">Admin</span>
+                    <a href="#">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name">Logout</span>
+                    </a>
                 </a></li>
 
                 <li class="mode">
@@ -75,8 +80,8 @@
                     
                     <div class="action-sect">
                         <div class="btn-group">
-                        <a href="/data_pelanggaran/tambah_pelanggaran"><button class="btn-tambah" type="button"><i class="fa-regular fa-plus"></i>Tambah Pelanggaran</button></a> 
-                            <a href=""><button class="btn-download">Download PDF</button></a>
+                        <a href="/data_pelanggaran/tambah_pelanggaran"><button class="btn-tambah" type="button">Tambah</button></a> 
+                            <a href=""><button class="btn-download">Cetak PDF</button></a>
                         </div>
                         <div class="search-box">
                             <i class="uil uil-search"></i>
@@ -101,9 +106,11 @@
                                 <td>{{$p->sanksi}}</td>
                                 <td>{{$p->poin}}</td>
                                 <td>
-                                    <a href="{{ asset('gambar_guru/'. $p->gambar ) }}" target="_blank" rel="noopener noreferrer"><button class="btn btn-info me-2"><i class="fa-sharp fa-solid fa-circle-info"></i></button></a>    
-                                    <a href="/data_pelanggaran/edit_pelanggaran/{{$p->id}}"><button class="btn btn-primary me-2"><i class="fa-sharp fa-solid fa-pen-to-square"></i></button></a> 
-                                    <a href="/data_pelanggaran/delete/{{$p->id}}"><button type="submit" class="btn btn-danger"><i class="fa-sharp fa-solid fa-trash"></i></button></a>
+                                    <div class="table-buttons">
+                                        <a href="{{ asset('gambar_guru/'. $p->gambar ) }}" target="_blank" rel="noopener noreferrer"><button class="btn btn-info"><i class="fa-sharp fa-solid fa-circle-info"></i></button></a>    
+                                        <a href="/data_pelanggaran/edit_pelanggaran/{{$p->id}}"><button class="btn btn-edit"><i class="fa-sharp fa-solid fa-pen-to-square"></i></button></a> 
+                                        <a href="/data_pelanggaran/delete/{{$p->id}}"><button type="submit" class="btn btn-hapus"><i class="fa-sharp fa-solid fa-trash"></i></button></a>
+                                    </div>
                                 </td>
                             </tbody>
                             @endforeach

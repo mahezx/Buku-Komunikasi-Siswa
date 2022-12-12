@@ -32,15 +32,20 @@
                     <span class="link-name">Pelanggaran</span>
                 </a></li>
                 <li><a href="/laporan">
-                    <i class="uil uil-notes"></i>
-                    <span class="link-name">Laporan</span>
+                    <div class="bulet"></div>
+                    <i class="uil uil-notes" id="nyala"></i>
+                    <span class="link-name" id="nyala">Laporan</span>
                 </a></li>
             </ul>
             
             <ul class="logout-mode">
                 <li><a href="#">
-                    <i class="uil uil-signout"></i>
-                    <span class="link-name">Logout</span>
+                    <i class="uil uil-user-circle"></i>
+                    <span class="link-name" id="nama_user">Admin</span>
+                    <a href="#">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name">Logout</span>
+                    </a>
                 </a></li>
 
                 <li class="mode">
@@ -83,14 +88,6 @@
                             </select>
                         </div>
                         <div class="inputan">
-                            <label>Kelas</label>
-                            <input type="text" required="require" placeholder="Kelas" disabled>
-                        </div>
-                        <div class="inputan">
-                            <label>Jurusan</label>
-                            <input type="disable" required="require" placeholder="Jurusan" disabled>
-                        </div>
-                        <div class="inputan">
                             <label>Bentuk Pelanggaran</label>
                             <select class="form-select" required="require" name="pelanggaran_id">
                                 <option selected>Pilih bentuk pelanggaran</option>
@@ -98,18 +95,6 @@
                                 <option value="{{$bp->id}}">{{$bp->bentuk_pelanggaran}}</option>
                                 @endforeach
                             </select>
-                        </div>
-                        <div class="inputan">
-                            <label>Jenis Pelanggaran</label>
-                            <input type="disable" required="require" placeholder="Jenis Pelanggaran" disabled>
-                        </div>
-                        <div class="inputan">
-                            <label>Poin</label>
-                            <input type="disable" required="require" placeholder="Jumlah Poin" disabled>
-                        </div>
-                        <div class="inputan">
-                            <label>Sanksi</label>
-                            <textarea rows="3" class="form-control" placeholder="Sanksi" disabled></textarea>
                         </div>
                         <div class="btn-group2">
                             <a href="/guru"><button type="button" class="btn-cancel">Cancel</button></a>

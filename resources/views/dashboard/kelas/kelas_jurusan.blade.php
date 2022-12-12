@@ -24,8 +24,9 @@
                     <span class="link-name">Guru</span>
                 </a></li>
                 <li><a href="/kelas_jurusan">
-                    <i class="fa-solid fa-school-flag"></i>
-                    <span class="link-name">Kelas & Jurusan</span>
+                    <div class="bulet"></div>
+                    <i class="fa-solid fa-school-flag" id="nyala"></i>
+                    <span class="link-name" id="nyala">Kelas & Jurusan</span>
                 </a></li>
                 <li><a href="/data_pelanggaran">
                     <i class="uil uil-user-exclamation"></i>
@@ -39,8 +40,12 @@
             
             <ul class="logout-mode">
                 <li><a href="#">
-                    <i class="uil uil-signout"></i>
-                    <span class="link-name">Logout</span>
+                    <i class="uil uil-user-circle"></i>
+                    <span class="link-name" id="nama_user">Admin</span>
+                    <a href="#">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name">Logout</span>
+                    </a>
                 </a></li>
 
                 <li class="mode">
@@ -60,11 +65,11 @@
     <section class="dashboard">
         <div class="top">
             <i class="uil uil-bars sidebar-toggle"></i>
-
-            <div class="search-box">
-                <i class="uil uil-search"></i>
-                <input type="text" placeholder="Search here...">
+            <div class="profil">
+                <span>Mahesa</span>
+                <img src="assets/images/profile-picture/gambar_default/biasa.jpg" alt="Admin">
             </div>
+        </div>
             
             <!--<img src="images/profile.jpg" alt="">-->
         </div>
@@ -73,20 +78,43 @@
             <div class="overview">
                 <div class="title">
                     <i class="uil uil-users-alt"></i>
-                    <span class="text">Data Kelas & Jurusan</span>
+                    <span class="text">Tambah Kelas & Jurusan</span>
                 </div>
 
                 <div class="activity-data">
+                    <div class="action-sect">
+                        <div class="btn-group">
+                        <a href="/kelas_jurusan/tambah_kelas"><button class="btn-tambah" type="button">Tambah</button></a> 
+                            <a href=""><button class="btn-download">Cetak PDF</button></a>
+                        </div>
+                        <div class="search-box">
+                            <i class="uil uil-search"></i>
+                            <input type="text" placeholder="Search here...">
+                        </div> 
+                    </div>
                     <div class="table-activity">
                         <table>
                             <thead>
                                 <th>#</th>
                                 <th>Kelas & Jurusan</th>
-                                <th>Jumlah Siswa</th>
-                                <th>Jumlah Pelanggaran</th>
-                                <th>Poin</th>
+                                <th>Nama Guru</th>
                                 <th>Action</th>
                             </thead>
+                            @foreach($kelas as $k)
+                            <tbody>
+                                <tr>
+                                    <td>{{$k ->id}}</td>
+                                    <td>{{$k ->kelas_jurusan}}</td>
+                                    <td>{{$k -> guru -> nama_guru ?? 'Belum Terrelasi'}}</td>
+                                    <td>
+                                        <div class="table-buttons">
+                                            <a href="/kelas_jurusan/edit_kelas/{{$k->id}}"><button class="btn btn-edit"><i class="fa-sharp fa-solid fa-pen-to-square"></i></button></a> 
+                                            <a href="/kelas_jurusan/delete/{{$k->id}}"><button type="submit" class="btn btn-hapus"><i class="fa-sharp fa-solid fa-trash"></i></button></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            @endforeach
                         </table>
                     </div>
                 </div>

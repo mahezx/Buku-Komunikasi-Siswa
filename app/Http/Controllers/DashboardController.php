@@ -2,14 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Dashboard;
+use App\Models\Guru;
+use App\Models\Siswa;
+use App\Models\Laporan;
+use App\Models\Pelanggaran;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        return view('dashboard.beranda.index');
+        $hitungsiswa = Siswa::count();
+        $hitungguru = Guru::count();
+        $hitungpel = Laporan::count();
+        $dashboard = Laporan::with(['siswa','pelanggaran'])->get();
+        return view('dashboard.beranda.index',compact('dashboard','hitungsiswa','hitungguru','hitungpel'));
     }
 
     public function create()

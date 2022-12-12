@@ -22,4 +22,9 @@ class Guru extends Model
     {
         return $this->hasMany(Siswa::class);
     }
+
+    public function kelas()
+    {
+        return $this->hasOne(KelasJurusan::class);
+    }  
 }

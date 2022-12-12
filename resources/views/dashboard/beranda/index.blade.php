@@ -12,8 +12,9 @@
         <div class="menu-items">
             <ul class="nav-links">
                 <li><a href="/dashboard">
-                    <i class="uil uil-estate"></i>
-                    <span class="link-name">Dahsboard</span>
+                    <div class="bulet"></div>
+                    <i class="uil uil-estate" id="nyala"></i>
+                    <span class="link-name" id="nyala">Dahsboard</span>
                 </a></li>
                 <li><a href="/siswa">
                     <i class="uil uil-book-reader"></i>
@@ -39,8 +40,12 @@
             
             <ul class="logout-mode">
                 <li><a href="#">
-                    <i class="uil uil-signout"></i>
-                    <span class="link-name">Logout</span>
+                    <i class="uil uil-user-circle"></i>
+                    <span class="link-name" id="nama_user">Admin</span>
+                    <a href="#">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name">Logout</span>
+                    </a>
                 </a></li>
 
                 <li class="mode">
@@ -60,12 +65,6 @@
     <section class="dashboard">
         <div class="top">
             <i class="uil uil-bars sidebar-toggle"></i>
-
-            <div class="search-box">
-                <i class="uil uil-search"></i>
-                <input type="text" placeholder="Search here...">
-            </div>
-            
             <!--<img src="images/profile.jpg" alt="">-->
         </div>
 
@@ -80,17 +79,17 @@
                     <div class="box box1">
                         <i class="uil uil-users-alt"></i>
                         <span class="text">Jumlah Siswa</span>
-                        <span class="number">1.120</span>
+                        <span class="number">{{$hitungsiswa}}</span>
                     </div>
                     <div class="box box2">
                         <i class="uil uil-comments"></i>
                         <span class="text">Jumlah Guru</span>
-                        <span class="number">40</span>
+                        <span class="number">{{$hitungguru}}</span>
                     </div>
                     <div class="box box3">
                         <i class="uil uil-exclamation-circle"></i>
-                        <span class="text">Jumlah Poin</span>
-                        <span class="number">5.120</span>
+                        <span class="text">Jumlah Pelanggaran</span>
+                        <span class="number">{{$hitungpel}}</span>
                     </div>
                 </div>
             </div>
@@ -108,11 +107,34 @@
                                 <th>#</th>
                                 <th>Nama Siswa</th>
                                 <th>Kelas & Jurusan</th>
-                                <th>Jenis Kelamin</th>
                                 <th>Wali Kelas</th>
+                                <th>Jenis Pelanggaran</th>
                                 <th>Poin</th>
+                                <th>Pada</th>
                                 <th>Action</th>
                             </thead>
+                            @foreach($dashboard as $d)
+                            <tbody>
+                                <tr>
+                                    <td>{{$d->id}}</td>
+                                    @foreach( $d->siswa as $sis)
+                                    <td>{{$sis -> nama_siswa}}</td>
+                                    <td>{{$sis -> kelas -> kelas_jurusan}} {{$sis -> jurusan}} </td>
+                                    <td>{{$sis-> kelas -> guru -> nama_guru}}</td>
+                                    @endforeach
+                                    @foreach($d-> pelanggaran as $pel)
+                                    <td>{{$pel->jenis_pelanggaran}}</td>
+                                    <td>{{$pel->poin}}</td>
+                                    @endforeach
+                                    <td>{{$d->created_at->format('j F Y')}}</td>
+                                    <td>
+                                        <div class="table-buttons">
+                                            <a href="" target="_blank" rel="noopener noreferrer"><button class="btn btn-info "><i class="fa-sharp fa-solid fa-circle-info"></i></button></a>    
+                                        </div>  
+                                    </td>
+                                </tr>
+                            </tbody>
+                            @endforeach
                         </table>
                     </div>
                 </div>

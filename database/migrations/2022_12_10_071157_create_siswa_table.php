@@ -17,18 +17,17 @@ return new class extends Migration
             $table->id();
             $table->string('nama_siswa');
             $table->string('gambar')->nullable();
-            $table->enum('kelas', ['X','XI', 'XII']);
-            $table->enum('jurusan', ['PPLG','Animasi', 'TKJ','BRF', 'TEI']); //pengen ganti enum okeee
             $table->bigInteger('nisn');
             $table->enum('jenis_kelamin', ['Laki-laki','Perempuan']);
             $table->text('alamat');
-            $table->bigInteger('no_telp');
+            $table->string('no_telp');
             $table->string('email');
             $table->string('password');
-            $table->unsignedBigInteger('guru_id');
-            $table->foreign('guru_id')->references('id')->on('guru');
-            $table->unsignedBigInteger('poin_id')->nullable();
-            $table->foreign('poin_id')->references('id')->on('pelanggaran');
+            $table->unsignedBigInteger('kelas_id'); 
+            $table->foreign('kelas_id')->references('id')->on('kelas');
+            $table->bigInteger('poin')->nullable();
+            // $table->unsignedBigInteger('poin_id')->nullable();
+            // $table->foreign('poin_id')->references('id')->on('pelanggaran');
             $table->timestamps();
         });
     }

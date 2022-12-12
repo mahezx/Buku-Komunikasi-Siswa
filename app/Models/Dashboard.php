@@ -8,4 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 class Dashboard extends Model
 {
     use HasFactory;
+    protected $table = "pelanggaran_siswa";
+    protected $guarded = [];
+ 
+    public function pelanggaran()
+    {
+        return $this->belongsToMany(Pelanggaran::class, 'pelanggaran_siswa', 'id');
+    }
+
+    public function siswa()
+    {
+        return $this->belongsToMany(Siswa::class, 'pelanggaran_siswa', 'id');
+    }
 }

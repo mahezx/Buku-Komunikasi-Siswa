@@ -21,6 +21,10 @@
     --title-icon-color: #fff;
     --card:#fff;
     --input:#fff;
+    --spesial:#000;
+    --table:#04AA6D;
+    --table-font:#fff;
+
     
     /* ====== Transition ====== */
     --tran-05: all 0.5s ease;
@@ -45,6 +49,11 @@ body.dark{
     --title-icon-color: #CCC;
     --card:#3A3B3C;
     --input:#ccc;
+    --spesial:#F3EFE0;
+    --table:#3A3B3C;
+    --table-font:#CCC;
+    --button-dark:#3A3B3C;
+    --button-dark-color:#ccc;
 }
 /* === Custom Scroll Bar CSS === */
 ::-webkit-scrollbar {
@@ -52,6 +61,9 @@ body.dark{
 }
 ::-webkit-scrollbar-track {
     background: #f1f1f1;
+}
+body.dark::-webkit-scrollbar-track {
+    background: #141515;
 }
 ::-webkit-scrollbar-thumb {
     background: var(--primary-color);
@@ -67,6 +79,11 @@ body.dark::-webkit-scrollbar-thumb:hover,
 body.dark .activity-data::-webkit-scrollbar-thumb:hover{
     background: #3A3B3C;
 }
+
+body.dark ::-webkit-input-placeholder { color: #ccc; } 
+body.dark ::-moz-placeholder {color: #ccc; } 
+body.dark :-ms-input-placeholder { color: #CCC; } 
+body.dark :-o-input-placeholder { color: #CCC; }
 
 nav{
     position: fixed;
@@ -128,8 +145,13 @@ nav .menu-items{
 .nav-links li a:hover:before{
     content: "";
     position: absolute;
+    left: -7px;
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
     background-color: var(--primary-color);
 }
+
 body.dark li a:hover:before{
     background-color: var(--text-color);
 }
@@ -156,10 +178,33 @@ nav.close li a .link-name{
 .nav-links li a:hover .link-name{
     color: var(--primary-color);
 }
+
 body.dark .nav-links li a:hover i,
 body.dark .nav-links li a:hover .link-name{
     color: var(--text-color);
 }
+
+#nyala{
+    color: var(--primary-color);
+}
+
+body.dark #nyala{
+    color: var(--spesial);
+}
+
+.bulet{
+    position: absolute;
+    left: -7px;
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+}
+
+body.dark .bulet{
+    background-color: var(--text-color);
+}
+
 .menu-items .logout-mode{
     padding-top: 10px;
     border-top: 1px solid var(--border-color);
@@ -229,6 +274,14 @@ nav.close ~ .dashboard{
     transition: var(--tran-05);
     z-index: 10;
 }
+.dashboard .top .profil{
+    display: flex;
+    align-items: center;
+}
+.dashboard .top .profil span{
+    color: var(--text-color);
+    margin-right: 10px;
+}
 nav.close ~ .dashboard .top{
     left: 73px;
     width: calc(100% - 73px);
@@ -244,8 +297,8 @@ nav.close ~ .dashboard .top{
     position: relative;
     height: 35px;
     width: 100%;
-    align-items: flex-end;
     margin: 20px 0px;
+    justify-content: space-between;
 }
 .activity-data .action-sect .btn-group{
     display: flex;
@@ -258,28 +311,35 @@ nav.close ~ .dashboard .top{
     border-radius: 5px;
     width: 120px;
     height: 40px;
-    background-color: #04AA6D;
+    background-color: var(--table);
     border: none;
-}
-
-.activity-data .action-sect a button {
     text-decoration: none;
     color: white;
     font-weight: bold;
+    transition: var(--tran-05);
+}
+body.dark .activity-data .action-sect a button{
+    background-color: var(--button-dark);
+    color: var(--button-dark-color);
+}
+
+body.dark .activity-data .action-sect a button:hover{
+    color: white;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
 }
 
 .activity-data .action-sect button:hover{
-    background-color: green;
     color: #FFFFFF;
 }
+
 .activity-data .action-sect .search-box{
-    margin-left: 450px;
     display: flex;
     position: relative;
     height: 40px;
     max-width: 300px;
     width: 100%;
-    align-items: flex-end;
+    margin-left: 20px;
 }
 .activity-data .search-box input{
     position: absolute;
@@ -313,7 +373,7 @@ nav.close ~ .dashboard .top{
 .dash-content .title{
     display: flex;
     align-items: center;
-    margin: 40px 0 30px 0;
+    margin: 30px 0 30px 0;
 }
 .dash-content .title i{
     position: relative;
@@ -397,28 +457,126 @@ nav.close ~ .dashboard .top{
     color: var(--text-color);
 }
 
-table {
-    border-collapse: collapse;
+.table-activity{
     width: 100%;
+    overflow: auto;
+}
+
+.table-activity table {
+    border-radius: 15px 15px 15px 15px;
+    border-spacing: 0;
+    width: 100%;
+    background-color: var(--border-color);
+}
+
+.table-activity table th:first-child{
+    border-radius: 15px 0px 0px 0px;
+}
+.table-activity table th:last-child{
+    border-radius: 0px 15px 0px 0px;
+}
+
+body.dark .table-activity table{
+    background-color: #282d30;
 }
   
-  th, td {
+.table-activity table th {
     text-align: center;
     padding: 8px;
+    font-size: 15px;
+    background-color: var(--table);
+    color: var(--table-font);
   }
 
-  
-  tr:nth-child(even){background-color: #f2f2f2}
-  
-  th {
-    background-color: #04AA6D;
-    color: white;
-  }
+.table-activity table td{
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    color: black;
 
-  .pfp-table{
-    width:50px;
-    height: 50px;
+}
+
+body.dark .table-activity table td{
+    color: var(--table-font) ;
+}
+body.dark .table-activity table th{
+    color: var(--table-font) ;
+}
+
+.table-activity table .pfp-table{
+    width:40px;
+    height: 40px;
     border-radius: 50%;
+}
+
+table .table-buttons .btn-info{
+    width: 30px;
+    height: 30px;
+    background-color: #f7c83b;
+    color: #ffff;
+    border: none;
+    border-radius: 5px;
+    margin: 2px;
+}
+table .table-buttons .btn-hapus{
+    width: 30px;
+    height: 30px;
+    background-color: #dc3545;
+    color: #ffff;
+    border: none;
+    border-radius: 5px;
+    margin: 2px;
+  }
+table .table-buttons .btn-edit{
+    width: 30px;
+    height: 30px;
+    background-color: #0d6efd;
+    color: #ffff;
+    border: none;
+    border-radius: 5px;
+    margin: 2px;
+  }
+table .table-buttons .btn{
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 5px;
+    margin: 2px;
+    transition: 0.5s;
+  }
+
+  .table-activity table .table-buttons .btn-info:hover{
+    background-color: white;
+    color:#f7c83b ;
+  }
+  .table-activity table .table-buttons .btn-hapus:hover{
+    background-color: white;
+    color: #dc3545;
+  }
+  .table-activity table .table-buttons .btn-edit:hover{
+    background-color: white;
+    color: #0d6efd;
+  }
+
+  body.dark .table-activity table .table-buttons .btn{
+    width: 30px;
+    height: 30px;
+    background-color: var(--table);
+    border: none;
+    border-radius: 5px;
+    color: var(--text-color);
+    margin: 2px;
+  }
+
+  body.dark .table-activity table .table-buttons .btn:hover{
+    width: 30px;
+    height: 30px;
+    background-color: var(--text-color);
+    transition: 0.5s;
+    border: none;
+    border-radius: 5px;
+    color: var(--table);
+    margin: 2px;
   }
 
   /* ===== FORM ===== */
@@ -427,9 +585,8 @@ table {
     display: flex;
     max-width: 1000px;
     width: 100%;
-    background-color: var(--);
     border-radius: 1%;
-    padding: 30px;
+    /* padding: 30px; */
   }
 
   .form-section form{
@@ -455,8 +612,9 @@ table {
     height: 40px;
     padding: 10px;
     border-radius: 8px;
+    color: var(--input);
     border: 1px solid var(--border-color);
-    background-color: var(--input);
+    background-color: #ffff;
   }
 
   .form-section form select{
@@ -465,15 +623,42 @@ table {
     padding: 10px;
     border-radius: 8px;
     background-color: var(--input);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
   }
 
   .form-section form select option{
     color: var(--text-color);
+    background-color: var(--input);
+  }
+
+  body.dark .form-section form input{
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-color);
+  }
+
+  body.dark .form-section form select{
+    border: none;
+    background-color:var(--primary-color);
+  }
+
+  body.dark .form-section form select option{
+    color: var(--text-color);
+    background-color: var(--primary-color);
+    border: none;
   }
 
   .form-section form textarea{
     padding: 5px 0px 0px 5px;
+    border-radius:8px ;
     color: var(--text-color) ;
+    border: 1px solid var(--border-color);
+    background-color: var(--input);
+  }
+
+  body.dark .form-section form textarea{
+    background-color: var(--primary-color);
+    color: var(--text-color);
   }
 
   .form-section form button{
@@ -500,12 +685,86 @@ table {
     background-color: red;
   }
 
+  body.dark .form-section form .btn-submit{
+    background-color:var(--button-dark) ;
+    color: var(--button-dark-color);
+  }
+
+  body.dark .form-section form .btn-cancel{
+    background-color:var(--button-dark) ;
+    color: var(--button-dark-color);
+  }
+
   .form-section form .btn-submit:hover{
     background-color: #038a59;
   }
 
   .form-section form .btn-cancel:hover{
     background-color: rgb(201, 7, 7);
+  }
+
+  /* ==== DETAIL  ==== */
+
+  .detail{
+    display: flex;
+    max-width: 1000px;
+    width: 100%;
+    border-radius: 1%;
+    /* padding: 30px; */
+  }
+
+  .detail .profil{
+    width: 100%;
+  }
+
+  .detail .profil .data-class{
+    margin-bottom: 30px;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .detail .profil .data-class label{
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: var(--text-color);
+    font-size: 15px;
+  }
+
+  .detail .form .data-class{
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: var(--text-color);
+    font-size: 15px;
+  }
+
+  .detail .profil .data-class input{
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--input);
+    border: 1px solid var(--border-color);
+    background-color: #ffff;
+  }
+
+  body.dark .detail .profil input{
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-color);
+  }
+
+  body.dark .detail .profil .bentukpoin{
+    display: flex;
+    width: 100%;
+  }
+
+  body.dark .detail .profil .bentukpoin ul li{
+    font-weight: bold;
+    color: var(--text-color);
+  }
+  body.dark .detail .profil .bentukpoin ul {
+    font-weight: bold;
+    color: var(--text-color);
   }
 
 @media (max-width: 1000px) {

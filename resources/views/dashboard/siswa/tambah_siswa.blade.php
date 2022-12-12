@@ -16,8 +16,9 @@
                     <span class="link-name">Dahsboard</span>
                 </a></li>
                 <li><a href="/siswa">
-                    <i class="uil uil-book-reader"></i>
-                    <span class="link-name">Siswa</span>
+                    <div class="bulet"></div>
+                    <i class="uil uil-book-reader" id="nyala"></i>
+                    <span class="link-name" id="nyala">Siswa</span>
                 </a></li>
                 <li><a href="/guru">
                     <i class="uil uil-users-alt"></i>
@@ -39,8 +40,12 @@
             
             <ul class="logout-mode">
                 <li><a href="#">
-                    <i class="uil uil-signout"></i>
-                    <span class="link-name">Logout</span>
+                    <i class="uil uil-user-circle"></i>
+                    <span class="link-name" id="nama_user">Admin</span>
+                    <a href="#">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name">Logout</span>
+                    </a>
                 </a></li>
 
                 <li class="mode">
@@ -97,15 +102,6 @@
                             <input type="password" name="password" required="require" placeholder="Password">
                         </div>
                         <div class="inputan">
-                            <label>Wali Kelas</label>
-                            <select class="select-option" required="require" name="guru_id" id="guru_id">
-                                <option selected>Pilih wali kelas siswa</option>
-                                @foreach ($wali_kelas as $wk)
-                                <option value="{{$wk->id}}">{{$wk->nama_guru}}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="inputan">
                             <label>Jenis Kelamin</label>
                             <select class="select-option" required="require" name="jenis_kelamin">
                                 <option selected>Pilih jenis kelamin siswa</option>
@@ -114,23 +110,12 @@
                             </select>
                         </div>
                         <div class="inputan">
-                            <label>Kelas</label>
-                            <select class="select-option" required="require" name="kelas">
+                            <label>Kelas & Jurusan</label>
+                            <select class="select-option" required="require" name="kelas_id">
                                 <option selected>Pilih kelas siswa</option>
-                                <option value="X">X</option>
-                                <option value="XI">XI</option>
-                                <option value="XII">XII</option>
-                            </select>
-                        </div>
-                        <div class="inputan">
-                            <label>Jurusan</label>
-                            <select class="form-select" required="require" name="jurusan">
-                                <option selected>Pilih jurusan siswa</option>
-                                <option value="PPLG">Pengembangan Perangkat Lunak & Game</option>
-                                <option value="Animasi">Animasi</option>
-                                <option value="TKJ">Teknik Komputer & Jaringan</option>
-                                <option value="BRF">Broadcasting & Film</option>
-                                <option value="TEI">Teknik Elektronika & Industri</option>
+                                @foreach($kelassiswa as $kls)
+                                <option value="{{$kls->id}}">{{$kls->kelas_jurusan}}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="inputan">

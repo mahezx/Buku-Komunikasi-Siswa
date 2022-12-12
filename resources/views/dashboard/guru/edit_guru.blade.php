@@ -20,8 +20,9 @@
                     <span class="link-name">Siswa</span>
                 </a></li>
                 <li><a href="/guru">
-                    <i class="uil uil-users-alt"></i>
-                    <span class="link-name">Guru</span>
+                    <div class="bulet"></div>
+                    <i class="uil uil-users-alt" id="nyala"></i>
+                    <span class="link-name" id="nyala">Guru</span>
                 </a></li>
                 <li><a href="/kelas_jurusan">
                     <i class="fa-solid fa-school-flag"></i>
@@ -39,8 +40,12 @@
             
             <ul class="logout-mode">
                 <li><a href="#">
-                    <i class="uil uil-signout"></i>
-                    <span class="link-name">Logout</span>
+                    <i class="uil uil-user-circle"></i>
+                    <span class="link-name" id="nama_user">Admin</span>
+                    <a href="#">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name">Logout</span>
+                    </a>
                 </a></li>
 
                 <li class="mode">

@@ -21,7 +21,7 @@ class Siswa extends Model
         'no_telp',
         'email',
         'password',
-        'nama_guru_id',
+        'guru_id',
     ];
 
     public function guru()
@@ -29,8 +29,13 @@ class Siswa extends Model
         return $this->belongsTo(Guru::class);
     }
 
+    public function kelas()
+    {
+        return $this->belongsTo(KelasJurusan::class);
+    }
+
     public function pelanggaran()
     {
-        return $this->belongsToMany(Pelanggaran::class, 'pelanggaran_siswa', 'siswa_id', 'pelanggaran_id');
+        return $this->belongsToMany(Pelanggaran::class, 'pelanggaran_siswa');
     }
 }
